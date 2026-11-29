@@ -1,0 +1,20 @@
+name: Purge jsDelivr cache
+on:
+  push:
+    branches: [main]
+    paths: ["**.svg"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Purge every SVG
+        run: |
+          for f in *.svg; do
+            echo "Purging $f"
+            curl -fsS "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/$f" || true
+            echo
+          done
